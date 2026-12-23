@@ -1,14 +1,5 @@
 # Clean TLS RV Simulator (`RV-Simulator`)
 
-Standalone radial-velocity (RV) simulator matching the **VIPER Manual TCES/TLS standard** (Section 7.4.2, p. 29):
-
-- Fixed `2048 px/order` curved TLS echelle grids (`float64` / FITS `format='D'`)
-- Exact VIPER Doppler law: `lambda_obs = lambda_rest * exp(rv / c) / (1 + berv / c)`
-- Default astropy `builtin` ephemeris + `EXP/2` midtime matching `inst_DEFAULT.py`
-- Clean REST-frame template: `template_viper_data_tpl.fits`
-- Non-zero-padded science outputs: `simulated_viper_data_1.fits`, ..., `simulated_viper_data_N.fits`
-- Exact Keplerian orbit solver (`ecc > 0`) in `rv_simulator.core.keplerian`
-
 ## Setup
 
 ```bash
@@ -90,8 +81,6 @@ python3 ../viper_upstream/viper.py \
 # Verify constant-RV accuracy & BERV correlations
 python3 check_results.py clean_tls_rvo_par.fits
 ```
-
-> **Note:** VIPER extracts RVs (`BJD`, `RV`, `e_RV`) and per-order fit parameters; it does not include a Keplerian orbit fitter or planet-mass tool. Use a periodogram/Keplerian script (see below) on the output `*_rvo_par.fits`.
 
 ## Planet Injection–Recovery Example
 
