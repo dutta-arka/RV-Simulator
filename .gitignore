@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+sim_data/
+res/
+*.npz
+*_rvo_par.fits
+*_rvo_par.dat
+*.png
+.DS_Store

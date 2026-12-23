@@ -1,20 +1,36 @@
 """
-Physical and astronomical constants used in RV simulations
+Physical and astronomical constants used in RV simulations.
 """
 
 # Physical constants
-SPEED_OF_LIGHT = 299792458.0  # m/s
-G = 6.67430e-11               # m^3 kg^-1 s^-2
-VIPER_IP_HALF_SIZE = 50
+SPEED_OF_LIGHT = 299792458.0      # m/s
+SPEED_OF_LIGHT_KMS = 299792.458   # km/s
+G = 6.67430e-11                   # m^3 kg^-1 s^-2
 
-# Astronomical constants  
+# VIPER TCES/TLS standard (VIPER Manual Section 7.4.2, p. 29)
+VIPER_IP_HALF_SIZE = 70
+POINTS_PER_ORDER = 2048
+
+# Astronomical constants
 M_SUN = 1.98847e30    # kg
 M_EARTH = 5.9722e24   # kg
+
+# Default observation / telescope settings (matching inst_DEFAULT.py)
+DEFAULT_EXPTIME = 30.0
+DEFAULT_RA_HOURS = 86.819720 / 15.0
+DEFAULT_DEC_DEG = -51.06714
+DEFAULT_TEL_LAT = -24.6268
+DEFAULT_TEL_LON = -70.4045
+DEFAULT_TEL_ELEV = 2648.0
 
 # Default file templates
 DEFAULT_OUTPUT_TEMPLATE = 'simulated_viper_data_{}.fits'
 DEFAULT_TEMPLATE_FILE = 'template_viper_data_tpl.fits'
 DEFAULT_FTS_FILE = 'FTS_default_TLS.fits'
+
+# Compatibility aliases used by cli.py
+OUTPUT_TEMPLATE = DEFAULT_OUTPUT_TEMPLATE
+OUTPUT_TEMPLATE_FILE = DEFAULT_TEMPLATE_FILE
 
 # TLS Echelle order wavelength ranges (Angstrom)
 TLS_ORDER_WAVELENGTHS = [
@@ -34,5 +50,7 @@ TLS_ORDER_WAVELENGTHS = [
     (6558.51, 6677.77), (6635.72, 6756.30), (6714.76, 6836.69),
     (6795.72, 6919.01), (6878.65, 7003.33), (6963.64, 7089.73),
     (7050.77, 7178.27), (7140.11, 7269.05), (7231.75, 7362.14),
-    (7325.79, 7457.65), (7422.32, 7555.65), (7521.45, 7656.25)
+    (7325.79, 7457.65), (7422.32, 7555.65), (7521.45, 7656.25),
 ]
+
+DEFAULT_ORDER_RANGES = TLS_ORDER_WAVELENGTHS
